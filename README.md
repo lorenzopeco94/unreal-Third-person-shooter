@@ -30,7 +30,21 @@ A third-person action/shooter prototype built entirely with **Blueprints** in Un
 - **Bug fixes worth mentioning**: recoil drift caused by Delay ignoring re-triggers, and input staying in UI-only mode after a restart in packaged builds
 
 ## Blueprint screenshots
-_Add screenshots here (shoot function, enemy AI, spawner, animation graph)._
+## Blueprint screenshots
 
+### Shooting and weapon
+![Shoot function](01-shoot-function.png)
+
+### Fire and reload logic
+![Fire and reload](02-fire-and-reload.png)
+
+### Enemy AI
+![Enemy AI](03-enemy-ai.png)
+
+### Enemy spawner with increasing difficulty
+![Spawner](04-spawner.png)
+
+### Animation Blueprint (upper-body reload)
+![AnimGraph](05-animgraph.png)
 ## Built with
 Unreal Engine 5, Blueprints, UMG, Enhanced Input, AI Navigation, Animation Blueprints
