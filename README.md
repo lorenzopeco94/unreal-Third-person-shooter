@@ -3,7 +3,7 @@
 A third-person action/shooter prototype built entirely with **Blueprints** in Unreal Engine 5, as a gameplay programming portfolio project.
 
 **Gameplay video:** https://youtu.be/6T8w8XvlwbM
-**Download (Windows build):** https://github.com/lorenzopeco94/unreal-Third-person-shooter/releases/tag/v1.0
+**Download (Windows build):** https://github.com/lorenzopeco94/unreal-Third-person-shooter/releases/tag/v1.1.
 
 ## Controls
 | Action | Input |
@@ -23,11 +23,7 @@ A third-person action/shooter prototype built entirely with **Blueprints** in Un
 - **Animation**: retargeted rifle animations, 2D blend space for 8-direction movement, upper-body reload using a Layered Blend per Bone so the legs keep moving
 
 ## Technical highlights
-- **Component-based design**: `BP_healthcomponent` is reused by player and enemy instead of duplicating logic
-- **Event dispatchers**: death notifies the player (kill count) and triggers cleanup, without hard references between systems
-- **Animation Blueprint**: Locomotion state machine, cached pose and layered blending for upper/lower body split
-- **Enhanced Input** for fire and reload
-- **Bug fixes worth mentioning**: recoil drift caused by Delay ignoring re-triggers, and input staying in UI-only mode after a restart in packaged builds
+- **C++ and Blueprint together**: the health logic lives in a C++ `UVitaComponent` (health, damage, death event) exposed to Blueprints with `UPROPERTY` and `UFUNCTION`, and used by both player and enemies. The source is in the `Source` folder.
 
 ## Blueprint screenshots
 ## Blueprint screenshots
