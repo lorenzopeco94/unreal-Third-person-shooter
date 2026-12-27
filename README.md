@@ -1,9 +1,10 @@
 # Third-Person Shooter Prototype (Unreal Engine 5)
 
-A third-person action/shooter prototype built entirely with **Blueprints** in Unreal Engine 5, as a gameplay programming portfolio project.
+A third-person action/shooter prototype built with **Blueprints and C++** in Unreal Engine 5, as a gameplay programming portfolio project.
 
 **Gameplay video:** https://youtu.be/6T8w8XvlwbM
-**Download (Windows build):** https://github.com/lorenzopeco94/unreal-Third-person-shooter/releases/tag/v1.1.
+
+**Download (Windows build):** https://github.com/lorenzopeco94/unreal-Third-person-shooter/releases/tag/v1.1
 
 ## Controls
 | Action | Input |
@@ -14,18 +15,36 @@ A third-person action/shooter prototype built entirely with **Blueprints** in Un
 | Reload | R |
 
 ## Features
-- **Health system**: reusable health component shared by player and enemies, with a death event dispatcher
+- **Health system**: reusable health component shared by player and enemies, with a death event
 - **Shooting**: line trace weapon with muzzle debug tracer, sound, damage and weapon recoil
 - **Ammo and reload**: 30-round magazine, reload with R, input locked while reloading
 - **Enemy AI**: chase the player with AI MoveTo on a Nav Mesh, animated melee attack and damage
-- **Wave pressure**: spawner creates enemies at an interval that shrinks over time, down to a minimum
+- **Wave pressure**: the spawner creates enemies at an interval that shrinks over time, down to a minimum
 - **UI (UMG)**: health bar, crosshair, ammo counter, kill counter, Game Over screen with final score and restart
 - **Animation**: retargeted rifle animations, 2D blend space for 8-direction movement, upper-body reload using a Layered Blend per Bone so the legs keep moving
 
-## Technical highlights
-- **C++ and Blueprint together**: the health logic lives in a C++ `UVitaComponent` (health, damage, death event) exposed to Blueprints with `UPROPERTY` and `UFUNCTION`, and used by both player and enemies. The source is in the `Source` folder.
+## Design decisions
+- **Escalating pressure**: the enemy spawn interval starts at 5 seconds and drops by 0.2 seconds per spawn, down to a minimum of 1 second, so the player is pushed to stay mobile instead of camping.
+- **Limited ammo and reload commitment**: a 30-round magazine and a reload during which the player cannot fire create short moments of risk, and the upper-body reload keeps the legs moving so the player can still reposition.
+- **Readable feedback**: crosshair, ammo counter, kill counter and health bar keep the key information on screen, and the Game Over screen shows the final kill count for a clear score-chasing loop.
+- **Tunable values**: health and damage are exposed as variables (for example `VitaMax` on the C++ component), so balancing does not require changing code.
 
-## Blueprint screenshots
+## Technical highlights
+- **C++ and Blueprint together**: the health logic lives in a C++ `UVitaComponent` (health, damage, death event) exposed to Blueprints with `UPROPERTY` and `UFUNCTION`, and used by both player and enemies.
+- **Component-based design**: one reusable health component instead of duplicated logic in player and enemy.
+- **Event delegates**: death is broadcast with a `BlueprintAssignable` delegate that the player (Game Over) and the enemy (death and cleanup) bind to, without hard references between systems.
+- **Animation Blueprint**: Locomotion state machine, cached pose and layered blending for the upper/lower body split.
+- **Enhanced Input** for fire and reload.
+- **Bugs worth mentioning**: weapon recoil drift caused by Delay ignoring re-triggers, and input staying in UI-only mode after a restart in packaged builds.
+
+## C++ code
+`UVitaComponent` is an `ActorComponent` that holds health and damage logic:
+- `PrendiDanno(Danno)`: reduces health (clamped between 0 and max) and fires the death event once
+- `AllaMorte`: a `BlueprintAssignable` multicast delegate, bound in Blueprints to trigger death and Game Over
+- `GetPercentualeVita()`: returns 0-1 for the health bar widget
+
+Source: [`Source/VitaComponent.h`](Source/VitaComponent.h) and [`Source/VitaComponent.cpp`](Source/VitaComponent.cpp)
+
 ## Blueprint screenshots
 
 ### Shooting and weapon
@@ -42,5 +61,6 @@ A third-person action/shooter prototype built entirely with **Blueprints** in Un
 
 ### Animation Blueprint (upper-body reload)
 ![AnimGraph](05-animgraph.png)
+
 ## Built with
-Unreal Engine 5, Blueprints, UMG, Enhanced Input, AI Navigation, Animation Blueprints
+Unreal Engine 5, Blueprints, C++, UMG, Enhanced Input, AI Navigation, Animation Blueprints
