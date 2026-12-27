@@ -2,7 +2,7 @@
 
 A third-person action/shooter prototype built entirely with **Blueprints** in Unreal Engine 5, as a gameplay programming portfolio project.
 
-**Gameplay video:** LINK_VIDEO
+**Gameplay video:** https://youtu.be/6T8w8XvlwbM
 **Download (Windows build):** LINK_RELEASE
 
 ## Controls
