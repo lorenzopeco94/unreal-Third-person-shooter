@@ -3,7 +3,7 @@
 A third-person action/shooter prototype built entirely with **Blueprints** in Unreal Engine 5, as a gameplay programming portfolio project.
 
 **Gameplay video:** https://youtu.be/6T8w8XvlwbM
-**Download (Windows build):** LINK_RELEASE
+**Download (Windows build):** https://github.com/lorenzopeco94/unreal-Third-person-shooter/releases/tag/v1.0
 
 ## Controls
 | Action | Input |
