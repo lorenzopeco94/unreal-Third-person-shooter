@@ -4,7 +4,7 @@ A third-person action/shooter prototype built with **Blueprints and C++** in Unr
 
 **Gameplay video:** https://youtu.be/6T8w8XvlwbM
 
-**Download (Windows build):** https://github.com/lorenzopeco94/unreal-Third-person-shooter/releases/tag/v1.1
+**Download (Windows build):** https://github.com/lorenzopeco94/unreal-Third-person-shooter/releases/tag/v1.2
 
 ## Controls
 | Action | Input |
