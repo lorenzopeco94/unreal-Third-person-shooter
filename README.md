@@ -43,8 +43,18 @@ A third-person action/shooter prototype built with **Blueprints and C++** in Unr
 - `AllaMorte`: a `BlueprintAssignable` multicast delegate, bound in Blueprints to trigger death and Game Over
 - `GetPercentualeVita()`: returns 0-1 for the health bar widget
 
-Source: [`Source/VitaComponent.h`](Source/VitaComponent.h) and [`Source/VitaComponent.cpp`](Source/VitaComponent.cpp)
+### MunizioniComponent (ammo and reload)
 
+A second C++ `UActorComponent` that owns the ammo logic, so the Blueprint only calls it:
+
+- `ConsumaColpo()` checks `PuoSparare()` and removes one round in a single call
+- `PuoRicaricare()` is a pure function used as the reload Branch condition
+- `IniziaRicarica(Durata)` starts a reload using an `FTimerHandle` and `SetTimer`; the Blueprint passes the animation length as the duration
+- `RicaricaFinita` is a `BlueprintAssignable` multicast delegate, broadcast when the timer ends
+
+The HUD reads `Munizioni` and `MunizioniMax` directly from the component.
+
+Source: [`Source/MunizioniComponent.h`](Source/MunizioniComponent.h) and [`Source/MunizioniComponent.cpp`](Source/MunizioniComponent.cpp)
 ## Blueprint screenshots
 
 ### Shooting and weapon
