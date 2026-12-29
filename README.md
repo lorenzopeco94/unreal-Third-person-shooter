@@ -13,7 +13,7 @@ A third-person action/shooter prototype built with **Blueprints and C++** in Unr
 | Look | Mouse |
 | Shoot | Left mouse button |
 | Reload | R |
-
+| Switch weapon | Q (after picking up the bow) |
 ## Features
 - **Health system**: reusable health component shared by player and enemies, with a death event
 - **Shooting**: line trace weapon with muzzle debug tracer, sound, damage and weapon recoil
