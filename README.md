@@ -74,3 +74,37 @@ Source: [`Source/MunizioniComponent.h`](Source/MunizioniComponent.h) and [`Sourc
 
 ## Built with
 Unreal Engine 5, Blueprints, C++, UMG, Enhanced Input, AI Navigation, Animation Blueprints
+## Weapon system (v1.3)
+
+The player can carry two weapons and switch between them with **Q**:
+
+- **Rifle**: hitscan (line trace), with ammo and reload (`UMunizioniComponent`).
+- **Bow**: found on the ground in the level, picking it up unlocks it. It fires physical **arrow projectiles** that deal damage on hit, with a short cooldown between shots.
+
+The bow has its own animations: a draw/release montage for shooting, a bow-hold idle pose and the bow mesh attached to the left hand through a skeleton socket.
+
+### C++ classes
+
+| Class | Role |
+|---|---|
+| `UArmaComponent` | Tracks the current weapon (`EArma`), unlocks the bow and broadcasts `AllaCambioArma` when the weapon changes |
+| `APickupArco` | Pickup actor: on overlap it unlocks the bow for the player and destroys itself |
+| `AFreccia` | Arrow projectile (`UProjectileMovementComponent`): applies damage through `UVitaComponent` on hit |
+| `UMunizioniComponent` | Ammo and reload logic (now with `PuoRicaricare`) |
+| `UVitaComponent` | Health and damage |
+
+The Blueprints (character, animation blueprint, HUD) use these components through Blueprint-exposed functions, events and properties.
+
+### Controls
+
+| Key | Action |
+|---|---|
+| WASD / mouse | Move / look |
+| Left click | Fire |
+| R | Reload (rifle) |
+| Q | Switch weapon (after picking up the bow) |
+
+## Credits
+
+- Bow model by **Atila** (Fab), licensed under CC-BY.
+- Bow shooting animation from **Mixamo**, retargeted to the UE5 mannequin.
