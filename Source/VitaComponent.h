@@ -5,7 +5,7 @@
 #include "VitaComponent.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnMorteSignature);
-
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnDannoSignature, float, Danno, float, PercentualeVita);
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class SPARATUTTO_API UVitaComponent : public UActorComponent
 {
@@ -22,7 +22,8 @@ public:
 
     UPROPERTY(BlueprintAssignable, Category = "Vita")
     FOnMorteSignature AllaMorte;
-
+    UPROPERTY(BlueprintAssignable, Category = "Vita")
+    FOnDannoSignature AlDanno;
     UFUNCTION(BlueprintCallable, Category = "Vita")
     void PrendiDanno(float Danno);
 
