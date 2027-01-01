@@ -75,6 +75,18 @@ Source: see the [`Source`](Source) folder.
 
 ## Blueprint screenshots
 
+## Stealth AI
+
+Zombies react to the player through Unreal's AI Perception (sight + hearing):
+
+- **Footsteps** make noise while the player moves. A zombie that hears them shows a white `?` and walks to the noise location to investigate.
+- **Gunshots** are louder, but they only make zombies investigate (`?`) unless the zombie actually sees the player.
+- **Sight**: when a zombie sees the player, a red `!` appears and it chases and attacks.
+- **Losing sight**: the zombie goes to the last place it saw the player.
+- **Patrol**: when idle, zombies wander to random reachable points on the NavMesh.
+
+Implemented with a custom `AIController` (`BP_ControllerNemico`), `Report Noise Event` on the player, and a status icon widget above each zombie.
+
 ### Shooting and weapon
 ![Shoot function](01-shoot-function.png)
 
@@ -102,3 +114,5 @@ Unreal Engine 5, Blueprints, C++, UMG, Enhanced Input, AI Navigation, Animation 
 - Rifle model: "Soviet Assault Rifle" from **Fab**.
 - Soldier outfit: "Tactical Soldier Outfit" from **Fab**.
 - Player character created with **MetaHuman**
+- - Zombie character: "Zombie Female: Nurse" by **RamsterZ** (Fab).
+- Zombie animations: "Zombie Animation Pack" by **QuokkaVoid** (Fab).
